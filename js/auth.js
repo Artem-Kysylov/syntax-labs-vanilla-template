@@ -1,3 +1,4 @@
+import { CONFIG } from './config.js';
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
 import {
   getAuth,
@@ -14,14 +15,7 @@ import {
   serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyBOwfKkqgrnueRYFCYiUoZ4cO7JriUskCw",
-  authDomain: "sigfix-28eb8.firebaseapp.com",
-  projectId: "sigfix-28eb8",
-  storageBucket: "sigfix-28eb8.firebasestorage.app",
-  messagingSenderId: "708145872389",
-  appId: "1:708145872389:web:af01f708fae9aebc49e66c",
-};
+const firebaseConfig = CONFIG.firebase;
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -31,13 +25,13 @@ const provider = new GoogleAuthProvider();
 window.user = null;
 
 const checkProStatus = async (uid) => {
-  const snapshot = await getDoc(doc(db, "users", uid));
+  const snapshot = await getDoc(doc(db, CONFIG.firebaseCollection, uid));
   if (!snapshot.exists()) return false;
   return snapshot.data().isPro === true;
 };
 
 const saveUserToFirestore = async (user) => {
-  const userRef = doc(db, "users", user.uid);
+  const userRef = doc(db, CONFIG.firebaseCollection, user.uid);
   const snapshot = await getDoc(userRef);
 
   const userData = {
